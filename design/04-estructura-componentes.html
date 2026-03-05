@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura de Componentes - Gestor ICE</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #718096;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+            overflow-x: auto;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 2rem;
+            gap: 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        a {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #00f2fe;
+            color: #0a1428;
+        }
+        
+        .btn-primary:hover {
+            background: #00d9f0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .structure-info {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .info-card {
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: #f7fafc;
+            border-left: 4px solid;
+        }
+        
+        .info-card h3 {
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+        
+        .info-card p {
+            font-size: 0.85rem;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        
+        .card-blue {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .card-green {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        
+        .card-purple {
+            border-color: #8b5cf6;
+            background: #faf5ff;
+        }
+        
+        .card-cyan {
+            border-color: #06b6d4;
+            background: #f0fdfa;
+        }
+        
+        .card-indigo {
+            border-color: #6366f1;
+            background: #f0f4ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ Estructura de Componentes</h1>
+        <p class="subtitle">Jerarquía de componentes y su relación con Context, Hooks y Servicios</p>
+        
+        <div class="mermaid">
+            graph TB
+                App["<b>App.tsx</b><br/>Raíz"]
+                
+                Provider["<b>GestorProvider</b><br/>Context + useReducer"]
+                
+                Layout["<b>AppLayout</b><br/>Sidebar + Header"]
+                
+                subgraph Components ["🎨 COMPONENTES FEATURE"]
+                    Dashboard["📊 Dashboard<br/>Métricas<br/>Items Recientes"]
+                    FormItem["📝 FormItem<br/>Crear/Editar<br/>Multi-sección"]
+                    ItemList["📋 ItemList<br/>Tabla<br/>Filtros"]
+                    Reports["📈 Reports<br/>Gráficos<br/>Análisis"]
+                end
+                
+                subgraph Common ["🧩 COMPONENTES COMMON"]
+                    Button["Button"]
+                    Card["Card"]
+                    Input["Input"]
+                    Select["Select"]
+                    Table["Table"]
+                    Badge["Badge"]
+                    Modal["Modal"]
+                end
+                
+                subgraph State ["💾 ESTADO & SERVICIOS"]
+                    Context["Context<br/>GestorContext"]
+                    Reducer["Reducer<br/>gestorReducer"]
+                    Hooks["Custom Hooks<br/>useGestorState<br/>useForm<br/>useFilters"]
+                    Services["Services<br/>GestorService<br/>ValidationService"]
+                end
+                
+                Storage["📁 localStorage"]
+                
+                App --> Provider
+                Provider --> Layout
+                Layout --> Dashboard
+                Layout --> FormItem
+                Layout --> ItemList
+                Layout --> Reports
+                
+                Dashboard --> Common
+                FormItem --> Common
+                ItemList --> Common
+                Reports --> Common
+                
+                Dashboard --> Context
+                FormItem --> Context
+                ItemList --> Context
+                Reports --> Context
+                
+                Context --> Reducer
+                Context --> Hooks
+                Hooks --> Services
+                Services --> Storage
+                
+                style App fill:#3b82f6,color:#fff
+                style Provider fill:#8b5cf6,color:#fff
+                style Layout fill:#10b981,color:#fff
+                style Context fill:#06b6d4,color:#fff
+                style Reducer fill:#06b6d4,color:#fff
+                style Hooks fill:#f59e0b,color:#fff
+                style Services fill:#6366f1,color:#fff
+                style Storage fill:#64748b,color:#fff
+        </div>
+        
+        <div class="structure-info">
+            <div class="info-card card-blue">
+                <h3>📦 App.tsx (Raíz)</h3>
+                <p>Componente principal que inicializa la aplicación y envuelve todo en el contexto.</p>
+            </div>
+            
+            <div class="info-card card-purple">
+                <h3>🏢 GestorProvider</h3>
+                <p>Provider que inyecta Context API + useReducer para acceso global al estado.</p>
+            </div>
+            
+            <div class="info-card card-green">
+                <h3>🎨 AppLayout</h3>
+                <p>Layout principal con Sidebar y Header. Base para todas las páginas.</p>
+            </div>
+            
+            <div class="info-card card-green">
+                <h3>📊 Componentes Feature</h3>
+                <p>Dashboard, FormItem, ItemList y Reports. Conectados al contexto global.</p>
+            </div>
+            
+            <div class="info-card card-indigo">
+                <h3>🧩 Componentes Common</h3>
+                <p>Button, Card, Input, etc. Reutilizables y sin dependencias de estado.</p>
+            </div>
+            
+            <div class="info-card card-cyan">
+                <h3>💾 Context & Reducer</h3>
+                <p>GestorContext y gestorReducer manejan todo el estado global de ítems.</p>
+            </div>
+            
+            <div class="info-card card-indigo">
+                <h3>🪝 Custom Hooks</h3>
+                <p>useGestorState, useForm, useFilters. Abstraen lógica reutilizable.</p>
+            </div>
+            
+            <div class="info-card card-indigo">
+                <h3>🔌 Servicios</h3>
+                <p>GestorService (CRUD) y ValidationService manejan lógica de negocio.</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <a href="03-flujo-crud.html" class="btn-secondary">← Anterior</a>
+            <a href="05-acciones-reducer.html" class="btn-primary">Siguiente →</a>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor ICE - Mockups</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .card-features {
+            margin-bottom: 20px;
+        }
+
+        .feature {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .feature:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .btn-secondary:hover {
+            background: #d5dbdb;
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            color: #333;
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .info-section p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #333;
+            overflow-x: auto;
+        }
+
+        .tech-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-item {
+            background: #f0f7ff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #2c3e50;
+            border-left: 3px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .tech-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Gestor ICE</h1>
+            <p>Mockups Interactivos - React + TypeScript</p>
+        </div>
+
+        <div class="grid">
+            <!-- DASHBOARD -->
+            <a href="dashboard.html" class="card">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">Dashboard</div>
+                    <div class="card-subtitle">Panel Principal</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-description">
+                        Vista general del sistema con métricas clave y últimas actividades.
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">4 Cards informativos</div>
+                        <div class="feature">Tabla de ítems recientes</div>
+                        <div class="feature">Filtros y búsqueda</div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary">Abrir Mockup →</button>
+                    </div>
+                </div>
+            </a>
+
+            <!-- FORMULARIO -->
+            <a href="formulario.html" class="card">
+                <div class="card-header">
+                    <div class="card-icon">➕</div>
+                    <div class="card-title">Crear Ítem</div>
+                    <div class="card-subtitle">Formulario Completo</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-description">
+                        Formulario para crear nuevos ítems con validación y secciones organizadas.
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">Datos básicos</div>
+                        <div class="feature">Fechas y responsables</div>
+                        <div class="feature">Detalles técnicos</div>
+                        <div class="feature">Opciones adicionales</div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary">Abrir Mockup →</button>
+                    </div>
+                </div>
+            </a>
+
+            <!-- LISTADO -->
+            <a href="listado.html" class="card">
+                <div class="card-header">
+                    <div class="card-icon">📋</div>
+                    <div class="card-title">Listado</div>
+                    <div class="card-subtitle">Tabla con Filtros</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-description">
+                        Tabla completa de ítems con filtros avanzados, búsqueda y paginación.
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">Tabla interactiva</div>
+                        <div class="feature">Filtros múltiples</div>
+                        <div class="feature">Indicadores de progreso</div>
+                        <div class="feature">Acciones por fila</div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary">Abrir Mockup →</button>
+                    </div>
+                </a>
+            </a>
+
+            <!-- REPORTES -->
+            <a href="reportes.html" class="card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <div class="card-title">Reportes</div>
+                    <div class="card-subtitle">Análisis y Gráficos</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-description">
+                        Sección de reportes con gráficos, estadísticas y opciones de exportación.
+                    </div>
+                    <div class="card-features">
+                        <div class="feature">Gráficos interactivos</div>
+                        <div class="feature">Estadísticas clave</div>
+                        <div class="feature">Tabs de información</div>
+                        <div class="feature">Exportación (PDF, Excel, CSV)</div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary">Abrir Mockup →</button>
+                    </div>
+                </a>
+            </a>
+        </div>
+
+        <!-- GUÍA DE ARQUITECTURA -->
+        <div class="info-section">
+            <h2>📐 Estructura del Proyecto React</h2>
+            
+            <p><strong>Basada en la arquitectura de un Gestor ICE profesional con TypeScript</strong></p>
+
+            <h3 style="color: #2c3e50; margin-top: 20px; margin-bottom: 10px;">Estructura de Carpetas</h3>
+            <div class="code-block">src/
+├── components/
+│   ├── common/          # Componentes reutilizables
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Modal.tsx
+│   │   └── Table.tsx
+│   ├── features/        # Componentes de características
+│   │   ├── Dashboard/
+│   │   ├── FormItem/
+│   │   ├── ItemList/
+│   │   └── Reports/
+│   └── layouts/         # Componentes de layout
+│       └── AppLayout.tsx
+├── hooks/               # Custom hooks
+│   ├── useGestorState.ts
+│   └── useFilters.ts
+├── context/             # Context API
+│   └── GestorContext.tsx
+├── types/               # Tipos TypeScript
+│   └── gestor.types.ts
+├── services/            # Lógica de negocio
+│   └── gestorService.ts
+└── utils/               # Utilidades
+    └── helpers.ts</div>
+
+            <h3 style="color: #2c3e50; margin-top: 20px; margin-bottom: 10px;">Tecnologías Utilizadas</h3>
+            <div class="tech-list">
+                <div class="tech-item">⚛️ React 18+</div>
+                <div class="tech-item">📘 TypeScript</div>
+                <div class="tech-item">🎨 CSS Modules / Styled Components</div>
+                <div class="tech-item">🔄 Context API (Estado Global)</div>
+                <div class="tech-item">🛣️ React Router v6</div>
+                <div class="tech-item">📦 Vite (Builder)</div>
+            </div>
+
+            <h3 style="color: #2c3e50; margin-top: 20px; margin-bottom: 10px;">Gestión de Estado (Sin Librerías Externas)</h3>
+            <p>El estado se maneja mediante <strong>Context API + useReducer</strong>:</p>
+            <div class="code-block">interface GestorContextType {
+  items: Item[];
+  filters: Filters;
+  loading: boolean;
+  addItem: (item: Item) => void;
+  updateItem: (id: string, item: Item) => void;
+  deleteItem: (id: string) => void;
+  setFilters: (filters: Filters) => void;
+}</div>
+
+            <h3 style="color: #2c3e50; margin-top: 20px; margin-bottom: 10px;">Workflow Recomendado</h3>
+            <ol style="line-height: 2; color: #555; margin-left: 20px; margin-top: 10px;">
+                <li><strong>Dashboard</strong> → Vista general de métricas y actividad reciente</li>
+                <li><strong>Crear Ítem</strong> → Formulario validado con contexto</li>
+                <li><strong>Listado</strong> → Tabla con filtros desde el context</li>
+                <li><strong>Reportes</strong> → Análisis con datos del estado global</li>
+            </ol>
+
+            <h3 style="color: #2c3e50; margin-top: 20px; margin-bottom: 10px;">Notas de Implementación</h3>
+            <ul style="line-height: 1.8; color: #555; margin-left: 20px; margin-top: 10px;">
+                <li>✅ Sin Redux, Redux Toolkit u otras librerías de estado complejas</li>
+                <li>✅ Context API + useReducer para estado global escalable</li>
+                <li>✅ Custom hooks para reutilizar lógica de filtros y validación</li>
+                <li>✅ TypeScript para seguridad de tipos en toda la aplicación</li>
+                <li>✅ Componentes funcionales y hooks modernos</li>
+                <li>✅ Separación clara entre lógica, presentación y datos</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

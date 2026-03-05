@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor ICE - Crear Ítem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            padding: 20px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 1px solid #34495e;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: #34495e;
+            padding-left: 25px;
+        }
+
+        .nav-item.active {
+            background: #3498db;
+            border-left: 4px solid #2980b9;
+            padding-left: 16px;
+        }
+
+        /* HEADER */
+        .header {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group.grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .form-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .form-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d5dbdb;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .form-group.grid-2,
+            .form-group.grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 70px;
+            }
+
+            .logo {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="logo">🎯 ICE</div>
+            <div class="nav-item">📊 Dashboard</div>
+            <div class="nav-item active">➕ Crear Nuevo</div>
+            <div class="nav-item">📋 Listado</div>
+            <div class="nav-item">📈 Reportes</div>
+            <div class="nav-item">⚙️ Configuración</div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <div class="header">
+                <div class="header-title">Crear Nuevo Ítem</div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <div class="form-card">
+                    <div class="form-title">Nuevo Ítem ICE</div>
+                    <div class="form-subtitle">Completa los datos para crear un nuevo ítem en el sistema</div>
+
+                    <form>
+                        <!-- DATOS BÁSICOS -->
+                        <div class="form-section-title">Datos Básicos</div>
+
+                        <div class="form-group">
+                            <label>Nombre <span class="required">*</span></label>
+                            <input type="text" placeholder="Ej: Implementar API REST">
+                            <div class="help-text">Nombre descriptivo del ítem</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descripción <span class="required">*</span></label>
+                            <textarea placeholder="Describe el detalle de este ítem..."></textarea>
+                            <div class="help-text">Proporciona detalles sobre qué debe hacer este ítem</div>
+                        </div>
+
+                        <div class="form-group grid-2">
+                            <div>
+                                <label>Categoría <span class="required">*</span></label>
+                                <select>
+                                    <option>Selecciona una categoría</option>
+                                    <option>Desarrollo</option>
+                                    <option>Diseño</option>
+                                    <option>Testing</option>
+                                    <option>DevOps</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Prioridad <span class="required">*</span></label>
+                                <select>
+                                    <option>Selecciona prioridad</option>
+                                    <option>Alta</option>
+                                    <option>Media</option>
+                                    <option>Baja</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- FECHAS Y RESPONSABLES -->
+                        <div class="form-section">
+                            <div class="form-section-title">Fechas y Responsables</div>
+
+                            <div class="form-group grid-2">
+                                <div>
+                                    <label>Fecha de Inicio <span class="required">*</span></label>
+                                    <input type="date">
+                                </div>
+                                <div>
+                                    <label>Fecha de Fin <span class="required">*</span></label>
+                                    <input type="date">
+                                </div>
+                            </div>
+
+                            <div class="form-group grid-2">
+                                <div>
+                                    <label>Responsable <span class="required">*</span></label>
+                                    <select>
+                                        <option>Selecciona responsable</option>
+                                        <option>Juan Pérez</option>
+                                        <option>María García</option>
+                                        <option>Carlos López</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label>Asignado a equipo</label>
+                                    <select>
+                                        <option>Selecciona equipo</option>
+                                        <option>Frontend</option>
+                                        <option>Backend</option>
+                                        <option>DevOps</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DETALLES TÉCNICOS -->
+                        <div class="form-section">
+                            <div class="form-section-title">Detalles Técnicos</div>
+
+                            <div class="form-group">
+                                <label>Estimación (Horas)</label>
+                                <input type="number" placeholder="Ej: 40" min="0">
+                                <div class="help-text">Horas estimadas para completar esta tarea</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Etiquetas</label>
+                                <input type="text" placeholder="Ej: api, security, documentation">
+                                <div class="help-text">Separa las etiquetas con comas</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Observaciones Adicionales</label>
+                                <textarea placeholder="Notas adicionales..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- OPCIONES -->
+                        <div class="form-section">
+                            <div class="form-section-title">Opciones Adicionales</div>
+
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="check1">
+                                    <label for="check1">Requiere revisión</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="check2">
+                                    <label for="check2">Es crítico</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="check3" checked>
+                                    <label for="check3">Notificar al equipo</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary">Cancelar</button>
+                            <button type="button" class="btn btn-secondary">Guardar Borrador</button>
+                            <button type="submit" class="btn btn-primary">Crear Ítem</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

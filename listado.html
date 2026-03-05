@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor ICE - Listado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            padding: 20px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 1px solid #34495e;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: #34495e;
+            padding-left: 25px;
+        }
+
+        .nav-item.active {
+            background: #3498db;
+            border-left: 4px solid #2980b9;
+            padding-left: 16px;
+        }
+
+        /* HEADER */
+        .header {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d5dbdb;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        /* FILTROS */
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #7f8c8d;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 8px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        /* TABLE */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .table-info {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            color: #7f8c8d;
+            border-bottom: 2px solid #ecf0f1;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th:hover {
+            background: #f0f3f7;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .item-name {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .item-id {
+            color: #7f8c8d;
+            font-size: 13px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .badge-warning {
+            background: #ffeaa7;
+            color: #d63031;
+        }
+
+        .badge-info {
+            background: #dfe6e9;
+            color: #2c3e50;
+        }
+
+        .badge-danger {
+            background: #fae6e6;
+            color: #c0392b;
+        }
+
+        .priority-high {
+            background: #fae6e6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            color: #c0392b;
+        }
+
+        .priority-medium {
+            background: #fff8e6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            color: #d68910;
+        }
+
+        .priority-low {
+            background: #e6f3ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            color: #2874a6;
+        }
+
+        .action-btn {
+            color: #3498db;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .action-btn:hover {
+            text-decoration: underline;
+        }
+
+        .action-delete {
+            color: #e74c3c;
+        }
+
+        /* PAGINATION */
+        .pagination {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .pagination button {
+            padding: 6px 10px;
+            border: 1px solid #bdc3c7;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .pagination button:hover {
+            background: #f8f9fa;
+        }
+
+        .pagination button.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
+        .pagination .dots {
+            padding: 0 5px;
+            color: #7f8c8d;
+        }
+
+        @media (max-width: 1400px) {
+            .filter-bar {
+                grid-template-columns: 1fr 1fr auto auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .filter-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .action-btn {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="logo">🎯 ICE</div>
+            <div class="nav-item">📊 Dashboard</div>
+            <div class="nav-item">➕ Crear Nuevo</div>
+            <div class="nav-item active">📋 Listado</div>
+            <div class="nav-item">📈 Reportes</div>
+            <div class="nav-item">⚙️ Configuración</div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <div class="header">
+                <div class="header-title">Listado de Ítems</div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary">📥 Exportar</button>
+                    <button class="btn btn-primary">+ Nuevo Ítem</button>
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <!-- FILTROS -->
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label>Buscar</label>
+                        <input type="text" placeholder="Nombre, ID o descripción...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Estado</label>
+                        <select>
+                            <option>Todos</option>
+                            <option>Activo</option>
+                            <option>En Proceso</option>
+                            <option>Completado</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Prioridad</label>
+                        <select>
+                            <option>Todas</option>
+                            <option>Alta</option>
+                            <option>Media</option>
+                            <option>Baja</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary">🔍 Buscar</button>
+                    <button class="btn btn-secondary">🔄 Limpiar</button>
+                </div>
+
+                <!-- TABLA -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <div>
+                            <div class="table-header-title">Ítems</div>
+                            <div class="table-info">32 resultados encontrados</div>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Responsable</th>
+                                <th>Estado</th>
+                                <th>Prioridad</th>
+                                <th>Fecha Fin</th>
+                                <th>Progreso</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="item-id">#ICE-001</span></td>
+                                <td>
+                                    <div class="item-name">Implementar API REST</div>
+                                    <div class="item-id">Backend - Desarrollo</div>
+                                </td>
+                                <td>Juan Pérez</td>
+                                <td><span class="badge badge-success">Activo</span></td>
+                                <td><span class="priority-high">Alta</span></td>
+                                <td>15/03/2026</td>
+                                <td>
+                                    <div style="width: 100px; background: #ecf0f1; border-radius: 4px; overflow: hidden; height: 6px;">
+                                        <div style="width: 75%; background: #27ae60; height: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="#" class="action-btn">Editar</a>
+                                    <a href="#" class="action-btn action-delete">Eliminar</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="item-id">#ICE-002</span></td>
+                                <td>
+                                    <div class="item-name">Dashboard Analítica</div>
+                                    <div class="item-id">Frontend - Diseño</div>
+                                </td>
+                                <td>María García</td>
+                                <td><span class="badge badge-warning">En Proceso</span></td>
+                                <td><span class="priority-high">Alta</span></td>
+                                <td>20/03/2026</td>
+                                <td>
+                                    <div style="width: 100px; background: #ecf0f1; border-radius: 4px; overflow: hidden; height: 6px;">
+                                        <div style="width: 50%; background: #f39c12; height: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="#" class="action-btn">Editar</a>
+                                    <a href="#" class="action-btn action-delete">Eliminar</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="item-id">#ICE-003</span></td>
+                                <td>
+                                    <div class="item-name">Validación de Datos</div>
+                                    <div class="item-id">Backend - Testing</div>
+                                </td>
+                                <td>Carlos López</td>
+                                <td><span class="badge badge-success">Activo</span></td>
+                                <td><span class="priority-medium">Media</span></td>
+                                <td>10/03/2026</td>
+                                <td>
+                                    <div style="width: 100px; background: #ecf0f1; border-radius: 4px; overflow: hidden; height: 6px;">
+                                        <div style="width: 90%; background: #27ae60; height: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="#" class="action-btn">Editar</a>
+                                    <a href="#" class="action-btn action-delete">Eliminar</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="item-id">#ICE-004</span></td>
+                                <td>
+                                    <div class="item-name">Reportes Mensuales</div>
+                                    <div class="item-id">Backend - Reportes</div>
+                                </td>
+                                <td>Ana Martínez</td>
+                                <td><span class="badge badge-info">Completado</span></td>
+                                <td><span class="priority-low">Baja</span></td>
+                                <td>28/02/2026</td>
+                                <td>
+                                    <div style="width: 100px; background: #ecf0f1; border-radius: 4px; overflow: hidden; height: 6px;">
+                                        <div style="width: 100%; background: #27ae60; height: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="#" class="action-btn">Ver</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="item-id">#ICE-005</span></td>
+                                <td>
+                                    <div class="item-name">Autenticación SSO</div>
+                                    <div class="item-id">Frontend - Seguridad</div>
+                                </td>
+                                <td>Juan Pérez</td>
+                                <td><span class="badge badge-success">Activo</span></td>
+                                <td><span class="priority-high">Alta</span></td>
+                                <td>12/03/2026</td>
+                                <td>
+                                    <div style="width: 100px; background: #ecf0f1; border-radius: 4px; overflow: hidden; height: 6px;">
+                                        <div style="width: 35%; background: #f39c12; height: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="#" class="action-btn">Editar</a>
+                                    <a href="#" class="action-btn action-delete">Eliminar</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="item-id">#ICE-006</span></td>
+                                <td>
+                                    <div class="item-name">Optimización Base de Datos</div>
+                                    <div class="item-id">DevOps - Infraestructura</div>
+                                </td>
+                                <td>Carlos López</td>
+                                <td><span class="badge badge-success">Activo</span></td>
+                                <td><span class="priority-medium">Media</span></td>
+                                <td>25/03/2026</td>
+                                <td>
+                                    <div style="width: 100px; background: #ecf0f1; border-radius: 4px; overflow: hidden; height: 6px;">
+                                        <div style="width: 25%; background: #f39c12; height: 100%;"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="#" class="action-btn">Editar</a>
+                                    <a href="#" class="action-btn action-delete">Eliminar</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- PAGINATION -->
+                    <div class="pagination">
+                        <button>←</button>
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <span class="dots">...</span>
+                        <button>10</button>
+                        <button>→</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

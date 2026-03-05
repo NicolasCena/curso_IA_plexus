@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramas de Flujo - Gestor ICE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 3rem 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .description {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .diagrams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .diagram-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+        }
+        
+        .diagram-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .diagram-header {
+            padding: 2rem 1.5rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 150px;
+        }
+        
+        .diagram-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .diagram-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .diagram-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .diagram-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .diagram-description {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .diagram-topic {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .topic-item {
+            font-size: 0.85rem;
+            color: #718096;
+            padding-left: 1rem;
+        }
+        
+        .topic-item::before {
+            content: "→ ";
+            color: #667eea;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .card-1 .diagram-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-2 .diagram-header { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .card-3 .diagram-header { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .card-4 .diagram-header { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        
+        .footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            color: #718096;
+        }
+        
+        .back-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #e2e8f0;
+            color: #2d3748;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .back-link:hover {
+            background: #cbd5e0;
+        }
+        
+        .quick-guide {
+            background: #f0fdf4;
+            border: 2px solid #16a34a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .quick-guide h3 {
+            color: #16a34a;
+            margin-bottom: 1rem;
+        }
+        
+        .quick-guide ol {
+            padding-left: 1.5rem;
+            color: #4a5568;
+        }
+        
+        .quick-guide li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Diagramas de Flujo - Gestor ICE</h1>
+            <p class="subtitle">Visualiza la arquitectura, flujos de datos y componentes</p>
+        </header>
+        
+        <div class="description">
+            Estos diagramas interactivos te ayudan a entender cómo funciona la aplicación Gestor ICE,
+            desde el flujo de datos hasta la estructura de componentes y las acciones del reducer.
+        </div>
+        
+        <div class="quick-guide">
+            <h3>🚀 Guía de Lectura Recomendada</h3>
+            <ol>
+                <li><strong>Flujo de Datos:</strong> Empieza aquí para entender cómo interactúan los componentes con el contexto</li>
+                <li><strong>Flujo CRUD:</strong> Ve cómo se procesa la creación/edición de ítems</li>
+                <li><strong>Estructura de Componentes:</strong> Entiende la jerarquía y organización del código</li>
+                <li><strong>Acciones del Reducer:</strong> Conoce los 8 tipos de acciones disponibles</li>
+            </ol>
+        </div>
+        
+        <div class="diagrams-grid">
+            <a href="02-flujo-datos.html" class="diagram-card card-1">
+                <div class="diagram-header">
+                    <div class="diagram-icon">📊</div>
+                    <div class="diagram-title">Flujo de Datos</div>
+                    <div class="diagram-subtitle">Interacción completa</div>
+                </div>
+                <div class="diagram-body">
+                    <div class="diagram-description">Visualiza cómo fluyen los datos desde el usuario hasta localStorage</div>
+                    <div class="diagram-topic">
+                        <div class="topic-item">Componentes → Hooks</div>
+                        <div class="topic-item">Context API → Reducer</div>
+                        <div class="topic-item">Estado Global → localStorage</div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="03-flujo-crud.html" class="diagram-card card-2">
+                <div class="diagram-header">
+                    <div class="diagram-icon">📝</div>
+                    <div class="diagram-title">Flujo CRUD</div>
+                    <div class="diagram-subtitle">Crear/Editar ítems</div>
+                </div>
+                <div class="diagram-body">
+                    <div class="diagram-description">Sigue el proceso completo de creación y edición de ítems</div>
+                    <div class="diagram-topic">
+                        <div class="topic-item">Validación de datos</div>
+                        <div class="topic-item">Dispatch de acciones</div>
+                        <div class="topic-item">Auto-actualización de UI</div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="04-estructura-componentes.html" class="diagram-card card-3">
+                <div class="diagram-header">
+                    <div class="diagram-icon">🏗️</div>
+                    <div class="diagram-title">Estructura</div>
+                    <div class="diagram-subtitle">Componentes y organización</div>
+                </div>
+                <div class="diagram-body">
+                    <div class="diagram-description">Jerarquía de componentes y su relación</div>
+                    <div class="diagram-topic">
+                        <div class="topic-item">Features vs Common</div>
+                        <div class="topic-item">Context & Hooks</div>
+                        <div class="topic-item">Servicios</div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="05-acciones-reducer.html" class="diagram-card card-4">
+                <div class="diagram-header">
+                    <div class="diagram-icon">⚙️</div>
+                    <div class="diagram-title">Acciones</div>
+                    <div class="diagram-subtitle">8 tipos de acciones</div>
+                </div>
+                <div class="diagram-body">
+                    <div class="diagram-description">Conoce todas las acciones disponibles del reducer</div>
+                    <div class="diagram-topic">
+                        <div class="topic-item">ADD, UPDATE, DELETE</div>
+                        <div class="topic-item">SET_FILTERS, SET_LOADING</div>
+                        <div class="topic-item">SET_ERROR, SELECT_ITEM</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <a href="../index.html" class="back-link">← Volver al índice principal</a>
+        </div>
+    </div>
+</body>
+</html>

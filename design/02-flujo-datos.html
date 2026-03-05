@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flujo de Datos - Gestor ICE</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #718096;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 2rem;
+            gap: 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        .legend {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            border-radius: 6px;
+        }
+        
+        .legend h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .legend-item {
+            display: grid;
+            grid-template-columns: 20px 1fr;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Flujo de Datos - Gestor ICE</h1>
+        <p class="subtitle">Cómo interactúan los componentes, Context API y servicios</p>
+        
+        <div class="mermaid">
+            graph TD
+                A["👤 Usuario<br/>Interactúa con la App"]
+                
+                B["🎨 Componentes<br/>Dashboard / FormItem<br/>ItemList / Reports"]
+                
+                C["🪝 Custom Hooks<br/>useGestorState<br/>useForm<br/>useFilters"]
+                
+                D["📦 Context API<br/>useContext(GestorContext)"]
+                
+                E["⚙️ Reducer<br/>gestorReducer<br/>Procesa acciones"]
+                
+                F["💾 Estado Global<br/>items[], filters<br/>loading, error"]
+                
+                G["🔌 Servicios<br/>GestorService<br/>ValidationService"]
+                
+                H["📁 localStorage<br/>Persistencia de datos"]
+                
+                A -->|Hace click| B
+                B -->|Consulta estado| C
+                C -->|useContext| D
+                D -->|dispatch action| E
+                E -->|actualiza| F
+                F -->|notifica cambios| B
+                B -->|valida con| G
+                G -->|guarda en| H
+                H -->|carga desde| G
+                
+                style A fill:#3b82f6,color:#fff
+                style B fill:#10b981,color:#fff
+                style C fill:#f59e0b,color:#fff
+                style D fill:#8b5cf6,color:#fff
+                style E fill:#ec4899,color:#fff
+                style F fill:#06b6d4,color:#fff
+                style G fill:#6366f1,color:#fff
+                style H fill:#64748b,color:#fff
+        </div>
+        
+        <div class="legend">
+            <h3>Componentes del Flujo</h3>
+            <div class="legend-item">
+                <div class="color-box" style="background: #3b82f6;"></div>
+                <span><strong>Usuario:</strong> Interacciones del usuario final</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #10b981;"></div>
+                <span><strong>Componentes:</strong> Interfaz de usuario</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #f59e0b;"></div>
+                <span><strong>Hooks:</strong> Lógica reutilizable</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #8b5cf6;"></div>
+                <span><strong>Context:</strong> Estado global compartido</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #ec4899;"></div>
+                <span><strong>Reducer:</strong> Procesamiento de acciones</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #06b6d4;"></div>
+                <span><strong>Estado:</strong> Datos de la aplicación</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #6366f1;"></div>
+                <span><strong>Servicios:</strong> Lógica de negocio y validación</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #64748b;"></div>
+                <span><strong>Storage:</strong> Persistencia de datos offline</span>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <a href="01-inicio.html" class="btn-secondary">← Volver</a>
+            <a href="03-flujo-crud.html" class="btn-primary">Siguiente →</a>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>
